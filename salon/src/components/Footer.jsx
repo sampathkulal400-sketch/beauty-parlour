@@ -3,7 +3,7 @@ import { BRAND, NAV_LINKS } from '../config'
 export default function Footer() {
   return (
     <footer className="bg-brown px-6 py-16 text-ivory sm:px-10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-12 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-serif text-4xl uppercase tracking-[0.25em]">
             Lumière <span className="text-gold">Beauté</span>
@@ -22,7 +22,7 @@ export default function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="mx-auto mt-14 max-w-7xl border-t border-ivory/15 pt-6 text-xs text-ivory/50">
+      <p className="mx-auto mt-10 max-w-7xl border-t border-ivory/15 pt-6 text-xs text-ivory/50">
         © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
       </p>
     </footer>

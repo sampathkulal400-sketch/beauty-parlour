@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BRAND, NAV_LINKS } from '../config'
 
-export default function Navbar() {
+export default function Navbar({ language, onLanguageChange }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -20,6 +20,8 @@ export default function Navbar() {
   }, [open])
 
   const solid = scrolled || open
+  const languageLabel = language === 'en' ? 'ಕನ್ನಡ' : 'English'
+  const languageAriaLabel = language === 'en' ? 'Switch key information to Kannada' : 'Switch key information to English'
 
   return (
     <header
@@ -42,6 +44,15 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+
+        <button
+          type="button"
+          onClick={onLanguageChange}
+          aria-label={languageAriaLabel}
+          className="hidden rounded-full border border-current/30 px-4 py-2 text-xs font-medium transition-colors hover:bg-current/10 md:inline-flex"
+        >
+          {languageLabel}
+        </button>
 
         <a href="#contact" className="btn-gold hidden !px-5 !py-2.5 !text-xs md:inline-flex">
           Book Appointment
@@ -76,6 +87,14 @@ export default function Navbar() {
         <a href="#contact" onClick={() => setOpen(false)} className="btn-gold mt-6 w-full">
           Book Appointment
         </a>
+        <button
+          type="button"
+          onClick={onLanguageChange}
+          aria-label={languageAriaLabel}
+          className="mt-4 w-full rounded-full border border-brown/20 px-5 py-3 text-sm font-medium"
+        >
+          {languageLabel}
+        </button>
       </div>
     </header>
   )

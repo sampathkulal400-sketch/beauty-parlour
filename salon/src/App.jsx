@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar'
 import CinematicVideo from './components/CinematicVideo'
@@ -10,6 +10,8 @@ import Booking from './components/Booking'
 import Footer from './components/Footer'
 
 export default function App() {
+  const [language, setLanguage] = useState('en')
+
   useEffect(() => {
     // Mobile address-bar show/hide shouldn't re-measure the pinned video section.
     ScrollTrigger.config({ ignoreMobileResize: true })
@@ -27,14 +29,14 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Navbar />
+      <Navbar language={language} onLanguageChange={() => setLanguage((current) => current === 'en' ? 'kn' : 'en')} />
       <main>
-        <CinematicVideo />
-        <Services />
+        <CinematicVideo language={language} />
+        <Services language={language} />
         <Experience />
         <Gallery />
         <Testimonials />
-        <Booking />
+        <Booking language={language} />
       </main>
       <Footer />
     </>

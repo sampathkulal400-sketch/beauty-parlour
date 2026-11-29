@@ -18,9 +18,9 @@ export default function Experience() {
       id="experience"
       ref={ref}
       aria-labelledby="experience-title"
-      className="relative overflow-hidden bg-gradient-to-b from-ivory via-cream to-blush/70 px-6 py-24 sm:px-10 sm:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-ivory via-cream to-blush/70 px-6 py-16 sm:px-10 sm:py-24"
     >
-      <div className="mx-auto grid max-w-7xl gap-20 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         {/* Photography */}
         <div className="relative lg:col-span-7">
           <div data-clip className="relative aspect-[16/11] overflow-hidden rounded-[2rem] bg-beige">
@@ -59,13 +59,13 @@ export default function Experience() {
           <h2 id="experience-title" data-reveal className="mt-4 font-serif text-5xl leading-[1.02] sm:text-6xl">
             A calm place to <em className="italic text-gold-dark">take your time.</em>
           </h2>
-          <p data-reveal className="mt-8 text-lg leading-relaxed text-brown-soft">
+          <p data-reveal className="mt-6 text-lg leading-relaxed text-brown-soft">
             Lumière Beauté is a private salon where each appointment is planned around you. We start by talking through
             what you want, then look after the rest in a quiet room, with soft light and no queue.
           </p>
-          <ul className="mt-10 space-y-6">
+          <ul className="mt-8 space-y-5">
             {POINTS.map(([title, text]) => (
-              <li key={title} data-reveal className="flex gap-5 border-t border-brown/15 pt-6">
+              <li key={title} data-reveal className="flex gap-5 border-t border-brown/15 pt-5">
                 <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-gold" />
                 <div>
                   <h3 className="font-serif text-2xl">{title}</h3>
@@ -74,7 +74,7 @@ export default function Experience() {
               </li>
             ))}
           </ul>
-          <a data-reveal href="#contact" className="btn-dark mt-10">
+          <a data-reveal href="#contact" className="btn-dark mt-8">
             Reserve your visit
           </a>
         </div>

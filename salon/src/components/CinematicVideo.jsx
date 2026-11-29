@@ -44,7 +44,7 @@ function pickInitialMode() {
   return lowMemory || dataSaver ? 'stills' : 'video'
 }
 
-export default function CinematicVideo() {
+export default function CinematicVideo({ language }) {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
   const introRef = useRef(null)
@@ -63,6 +63,7 @@ export default function CinematicVideo() {
   const [ready, setReady] = useState(false)
 
   const videoSrc = asset(isSmall ? VIDEO.mobile : VIDEO.desktop)
+  const isKannada = language === 'kn'
 
   // 1) Download the whole clip into memory before scrubbing.
   //    Seeking inside a fully-buffered blob is instant and doesn't depend on the host
@@ -246,7 +247,8 @@ export default function CinematicVideo() {
     <section
       id="home"
       ref={sectionRef}
-      aria-label="Cinematic introduction to Lumière Beauté"
+      lang={language}
+      aria-label={isKannada ? 'Lumière Beauté ಪರಿಚಯ' : 'Cinematic introduction to Lumière Beauté'}
       className="relative z-0 h-svh w-full overflow-hidden bg-brown text-ivory"
     >
       {/* ── Media layer ─────────────────────────────── */}
@@ -311,16 +313,22 @@ export default function CinematicVideo() {
         ref={introRef}
         className="absolute inset-0 z-10 flex flex-col justify-end px-6 pb-32 will-change-transform sm:px-12 lg:px-20 lg:pb-36"
       >
-        <p className="mb-5 text-xs font-medium uppercase tracking-[0.35em] text-gold-light">Luxury beauty salon</p>
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.35em] text-gold-light">
+          {isKannada ? 'ನಿಮ್ಮ ಸೌಂದರ್ಯ ಆರೈಕೆಯ ತಾಣ' : 'Luxury beauty salon'}
+        </p>
         <h1 className="max-w-4xl font-serif text-[clamp(3.25rem,9.5vw,8.5rem)] font-medium leading-[0.95] tracking-tight [text-shadow:0_2px_30px_rgba(40,26,18,0.35)]">
-          Beauty begins <em className="font-normal italic text-gold-light">with you.</em>
+          {isKannada ? (
+            <>ನಿಮ್ಮ ಸಹಜ ಅಂದಕ್ಕೆ, <em className="font-normal italic text-gold-light">ಇನ್ನಷ್ಟು ಕಳೆ.</em></>
+          ) : (
+            <>Beauty begins <em className="font-normal italic text-gold-light">with you.</em></>
+          )}
         </h1>
         <p className="mt-6 max-w-xl text-base text-ivory/90 sm:text-lg">
-          Discover a beauty experience designed around you.
+          {isKannada ? 'ನಿಮಗೆ ಬೇಕಾದುದನ್ನು ತಿಳಿದು, ನಿಮಗೊಪ್ಪುವ ಆರೈಕೆ ನೀಡುತ್ತೇವೆ.' : 'Discover a beauty experience designed around you.'}
         </p>
         <div className="mt-9">
           <a href="#contact" className="btn-gold">
-            Book Appointment
+            {isKannada ? 'ಸಮಯ ನಿಗದಿಪಡಿಸಿ' : 'Book Appointment'}
           </a>
         </div>
       </div>
@@ -333,11 +341,15 @@ export default function CinematicVideo() {
             ref={(el) => (capRefs.current[i] = el)}
             className="absolute inset-x-0 bottom-24 z-10 px-6 opacity-0 will-change-transform sm:px-12 lg:bottom-28 lg:px-20"
           >
-            <p className="text-xs font-medium uppercase tracking-[0.35em] text-gold-light">{cap.label}</p>
-            <p className="mt-3 max-w-2xl font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">{cap.text}</p>
+            <p className="text-xs font-medium uppercase tracking-[0.35em] text-gold-light">
+              {isKannada ? ['ಒಳಬನ್ನಿ', 'ನಿಮ್ಮ ಸಮಯ', 'ನಿಮ್ಮ ಆರೈಕೆ'][i] : cap.label}
+            </p>
+            <p className="mt-3 max-w-2xl font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
+              {isKannada ? ['ಸ್ವಲ್ಪ ಆರಾಮವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ.', 'ನಿಮಗಾಗಿ ಮೀಸಲಾದ ಜಾಗ—ನಿಧಾನವಾಗಿ, ನೆಮ್ಮದಿಯಿಂದ ಆರೈಕೆ.', 'ನಿಮ್ಮ ಆರೈಕೆ ಇಲ್ಲಿಂದಲೇ ಆರಂಭ.'][i] : cap.text}
+            </p>
             {cap.cta && (
               <a href="#contact" className="btn-gold mt-7">
-                Book Appointment
+                {isKannada ? 'ಸಮಯ ನಿಗದಿಪಡಿಸಿ' : 'Book Appointment'}
               </a>
             )}
           </div>
@@ -349,7 +361,7 @@ export default function CinematicVideo() {
         aria-hidden="true"
         className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[0.65rem] uppercase tracking-[0.4em] text-ivory/80"
       >
-        Scroll
+        {isKannada ? 'ಇನ್ನಷ್ಟು ನೋಡಿ' : 'Scroll'}
         <span className="block h-12 w-px overflow-hidden bg-ivory/25">
           <span className="scroll-cue-line block h-full w-full bg-gold-light" />
         </span>
@@ -369,7 +381,7 @@ export default function CinematicVideo() {
           aria-live="polite"
           className="absolute bottom-7 right-6 z-10 w-44 text-right text-[0.65rem] uppercase tracking-[0.3em] text-ivory/80 sm:right-12"
         >
-          Preparing your visit
+          {isKannada ? 'ನಿಮ್ಮ ಭೇಟಿಗೆ ಸಿದ್ಧತೆ ನಡೆಯುತ್ತಿದೆ' : 'Preparing your visit'}
           <span className="mt-2 block h-px w-full bg-ivory/25">
             <span
               className="block h-full bg-gold transition-[width] duration-300"

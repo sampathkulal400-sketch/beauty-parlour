@@ -24,7 +24,7 @@ export default function Testimonials() {
       id="testimonials"
       ref={ref}
       aria-labelledby="testimonials-title"
-      className="bg-blush/70 px-6 py-24 sm:px-10 sm:py-32"
+      className="bg-blush/70 px-6 py-16 sm:px-10 sm:py-24"
     >
       <div className="mx-auto max-w-4xl text-center">
         <p className="eyebrow" data-reveal>Kind words</p>
@@ -34,7 +34,7 @@ export default function Testimonials() {
 
         <div
           data-reveal
-          className="mt-14"
+          className="mt-10"
           role="group"
           aria-roledescription="carousel"
           aria-label="Client reviews"
@@ -52,13 +52,13 @@ export default function Testimonials() {
                   key={t.name}
                   aria-hidden={!on}
                   aria-label={`Review ${i + 1} of ${TESTIMONIALS.length}`}
-                  className={`col-start-1 row-start-1 flex flex-col items-center justify-center rounded-[2rem] bg-ivory px-8 py-12 shadow-[0_30px_80px_-40px_rgba(58,42,32,0.45)] transition-all duration-[900ms] ease-out sm:px-16 sm:py-16 ${
+                  className={`col-start-1 row-start-1 flex flex-col items-center justify-center rounded-[2rem] bg-ivory px-8 py-10 shadow-[0_30px_80px_-40px_rgba(58,42,32,0.45)] transition-all duration-[900ms] ease-out sm:px-16 sm:py-12 ${
                     on ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-4 scale-[0.98] opacity-0'
                   }`}
                 >
                   <span aria-hidden="true" className="font-serif text-7xl leading-none text-gold">“</span>
                   <blockquote className="font-serif text-2xl leading-snug sm:text-3xl">{t.quote}</blockquote>
-                  <figcaption className="mt-8">
+                  <figcaption className="mt-6">
                     <span className="block text-sm font-medium uppercase tracking-[0.2em]">{t.name}</span>
                     <span className="mt-1 block text-sm text-brown-soft">{t.service}</span>
                   </figcaption>
@@ -67,7 +67,7 @@ export default function Testimonials() {
             })}
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-6">
+          <div className="mt-6 flex items-center justify-center gap-6">
             <button type="button" onClick={() => go(-1)} aria-label="Previous review" className="h-11 w-11 rounded-full border border-brown/30 transition hover:bg-brown hover:text-ivory">←</button>
             <div className="flex gap-3">
               {TESTIMONIALS.map((t, i) => (

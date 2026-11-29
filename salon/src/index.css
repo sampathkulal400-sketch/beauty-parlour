@@ -27,6 +27,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:lang(kn) {
+  font-family: "Nirmala UI", "Noto Sans Kannada", "Tunga", sans-serif;
+}
+
+:lang(kn) .font-serif {
+  font-family: "Nirmala UI", "Noto Sans Kannada", "Tunga", sans-serif;
+}
+
+:lang(kn) .eyebrow,
+:lang(kn) .btn-dark,
+:lang(kn) .tracking-tight {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 ::selection {
   background: var(--color-blush-deep);
   color: var(--color-brown);

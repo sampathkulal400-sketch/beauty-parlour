@@ -2,8 +2,9 @@ import { useRef } from 'react'
 import useReveal from '../hooks/useReveal'
 import { asset, SERVICES } from '../config'
 
-export default function Services() {
+export default function Services({ language }) {
   const ref = useRef(null)
+  const isKannada = language === 'kn'
   useReveal(ref)
 
   // Lets a service card pre-select that service in the booking form.
@@ -13,19 +14,26 @@ export default function Services() {
     <section
       id="services"
       ref={ref}
+      lang={language}
       aria-labelledby="services-title"
-      className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-ivory px-6 pb-24 pt-24 sm:px-10 sm:pb-32 sm:pt-32"
+      className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-ivory px-6 pb-16 pt-16 sm:px-10 sm:pb-24 sm:pt-24"
     >
       <div className="mx-auto max-w-7xl">
-        <header className="mb-16 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <header className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow" data-reveal>Our services</p>
+            <p className="eyebrow" data-reveal>{isKannada ? 'ನಮ್ಮ ಸೇವೆಗಳು' : 'Our services'}</p>
             <h2 id="services-title" data-reveal className="mt-4 font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-              Care for hair, skin <em className="italic text-gold-dark">and every detail.</em>
+              {isKannada ? (
+                <>ಕೂದಲು, ತ್ವಚೆ, ಸಿಂಗಾರ—<em className="italic text-gold-dark">ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ.</em></>
+              ) : (
+                <>Care for hair, skin <em className="italic text-gold-dark">and every detail.</em></>
+              )}
             </h2>
           </div>
           <p data-reveal className="max-w-md text-lg text-brown-soft lg:col-span-5 lg:justify-self-end">
-            Six core treatments, each planned with you before we begin. Pick one to start your booking.
+            {isKannada
+              ? 'ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಪ್ರತಿ ಸೇವೆಯನ್ನೂ ರೂಪಿಸುತ್ತೇವೆ. ಕೆಳಗಿನವುಗಳಲ್ಲಿ ನಿಮಗೆ ಬೇಕಾದುದನ್ನು ಆರಿಸಿ, ಭೇಟಿಯ ಸಮಯ ನಿಗದಿಪಡಿಸಿ.'
+              : 'Six core treatments, each planned with you before we begin. Pick one to start your booking.'}
           </p>
         </header>
 
@@ -35,7 +43,7 @@ export default function Services() {
               <a
                 href="#contact"
                 onClick={() => choose(s.title)}
-                aria-label={`Book ${s.title}`}
+                aria-label={isKannada ? `${s.knTitle} ಸೇವೆ ಆರಿಸಿ` : `Book ${s.title}`}
                 className="group relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-beige shadow-[0_20px_50px_-30px_rgba(58,42,32,0.5)] transition-shadow duration-700 hover:shadow-[0_30px_70px_-30px_rgba(58,42,32,0.7)]"
               >
                 <img
@@ -51,10 +59,10 @@ export default function Services() {
                 <span className="absolute left-6 top-6 font-serif text-lg text-ivory/80">0{i + 1}</span>
                 <div className="absolute inset-x-0 bottom-0 p-7 text-ivory">
                   <span className="mb-4 block h-px w-10 bg-gold transition-all duration-700 group-hover:w-24" />
-                  <h3 className="font-serif text-3xl sm:text-4xl">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ivory/85 sm:text-base">{s.text}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold-light transition-transform duration-500 group-hover:translate-x-1.5">
-                    Book this <span aria-hidden="true">→</span>
+                  <h3 className="font-serif text-3xl sm:text-4xl">{isKannada ? s.knTitle : s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ivory/85 sm:text-base">{isKannada ? s.knText : s.text}</p>
+                  <span className={`mt-5 inline-flex items-center gap-2 text-xs text-gold-light transition-transform duration-500 group-hover:translate-x-1.5 ${isKannada ? '' : 'uppercase tracking-[0.25em]'}`}>
+                    {isKannada ? 'ಈ ಸೇವೆ ಆರಿಸಿ' : 'Book this'} <span aria-hidden="true">→</span>
                   </span>
                 </div>
               </a>

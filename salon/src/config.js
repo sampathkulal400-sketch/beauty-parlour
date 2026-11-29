@@ -37,12 +37,12 @@ export const VIDEO = {
 }
 
 export const SERVICES = [
-  { title: 'Hair Styling', img: 'svc-hair-styling', text: 'Cuts, colour and finishing, shaped around your face and how you like to wear your hair.' },
-  { title: 'Hair Treatments', img: 'svc-hair-treatments', text: 'Deep conditioning and scalp care to bring back strength and shine.' },
-  { title: 'Facial & Skincare', img: 'svc-facial', text: 'Facials chosen for your skin type, using products we trust.' },
-  { title: 'Bridal Makeup', img: 'svc-bridal', text: 'A trial first, then your wedding-day look. Natural, long-lasting and photo-ready.' },
-  { title: 'Manicure', img: 'svc-manicure', text: 'Careful nail shaping, cuticle care and a clean, even finish.' },
-  { title: 'Pedicure', img: 'svc-pedicure', text: 'A relaxing soak, exfoliation and polish in a comfortable chair.' },
+  { title: 'Hair Styling', knTitle: 'ಕೇಶ ವಿನ್ಯಾಸ', img: 'svc-hair-styling', text: 'Cuts, colour and finishing, shaped around your face and how you like to wear your hair.', knText: 'ನಿಮಗೆ ಇಷ್ಟವಾದ ಕೂದಲಿನ ಶೈಲಿಯನ್ನು ನಿಮ್ಮ ಮುಖಕ್ಕೆ ತಕ್ಕಂತೆ ರೂಪಿಸುತ್ತೇವೆ—ಕತ್ತರಿಸುವಿಕೆಯಿಂದ ಬಣ್ಣ ಹಚ್ಚುವವರೆಗೆ.' },
+  { title: 'Hair Treatments', knTitle: 'ಕೂದಲ ಆರೈಕೆ', img: 'svc-hair-treatments', text: 'Deep conditioning and scalp care to bring back strength and shine.', knText: 'ಕೂದಲಿಗೆ ಪೋಷಣೆ ನೀಡುವ ಆರೈಕೆ ಮತ್ತು ತಲೆಚರ್ಮದ ಕಾಳಜಿ—ಒಣಗಿದ ಕೂದಲಿಗೆ ಮತ್ತೆ ಮೃದುತ್ವ, ಬಲ ಮತ್ತು ಹೊಳಪು.' },
+  { title: 'Facial & Skincare', knTitle: 'ಮುಖದ ಆರೈಕೆ', img: 'svc-facial', text: 'Facials chosen for your skin type, using products we trust.', knText: 'ನಿಮ್ಮ ತ್ವಚೆಯ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕ ಮುಖದ ಆರೈಕೆ; ಬಳಸುವ ಉತ್ಪನ್ನಗಳನ್ನು ಕಾಳಜಿಯಿಂದ ಆಯ್ಕೆಮಾಡುತ್ತೇವೆ.' },
+  { title: 'Bridal Makeup', knTitle: 'ವಧುವಿನ ಸಿಂಗಾರ', img: 'svc-bridal', text: 'A trial first, then your wedding-day look. Natural, long-lasting and photo-ready.', knText: 'ಮೊದಲು ನಿಮ್ಮ ಇಷ್ಟದ ಸಿಂಗಾರದ ಬಗ್ಗೆ ಮಾತಾಡಿ, ಮದುವೆಯ ದಿನಕ್ಕೆ ತಕ್ಕಂತೆ ಸಿದ್ಧರಾಗೋಣ—ನಿಮಗೆ ಒಪ್ಪುವ, ದಿನವಿಡೀ ಉಳಿಯುವ ಸಹಜ ಅಂದ.' },
+  { title: 'Manicure', knTitle: 'ಕೈಗಳ ನಖ ಆರೈಕೆ', img: 'svc-manicure', text: 'Careful nail shaping, cuticle care and a clean, even finish.', knText: 'ಉಗುರುಗಳಿಗೆ ಅಚ್ಚುಕಟ್ಟಾದ ಆಕಾರ, ಸುತ್ತಲಿನ ಚರ್ಮದ ಆರೈಕೆ ಮತ್ತು ನಿಮಗೆ ಇಷ್ಟವಾದ ಬಣ್ಣ.' },
+  { title: 'Pedicure', knTitle: 'ಪಾದಗಳ ಆರೈಕೆ', img: 'svc-pedicure', text: 'A relaxing soak, exfoliation and polish in a comfortable chair.', knText: 'ಪಾದಗಳಿಗೆ ಬೆಚ್ಚಗಿನ ನೀರಿನ ಹಿತವಾದ ಆರೈಕೆ, ಗಡುಸಾದ ಚರ್ಮದ ಸ್ವಚ್ಛತೆ ಮತ್ತು ಉಗುರುಗಳಿಗೆ ನಿಮ್ಮ ಆಯ್ಕೆಯ ಬಣ್ಣ.' },
 ]
 
 // Swap these for real photos any time (put files in public/images and edit the names).

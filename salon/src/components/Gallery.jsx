@@ -19,9 +19,9 @@ export default function Gallery() {
   const item = active !== null ? GALLERY[active] : null
 
   return (
-    <section id="gallery" ref={ref} aria-labelledby="gallery-title" className="bg-ivory px-6 py-24 sm:px-10 sm:py-32">
+    <section id="gallery" ref={ref} aria-labelledby="gallery-title" className="bg-ivory px-6 py-16 sm:px-10 sm:py-24">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-14 text-center">
+        <header className="mb-10 text-center">
           <p className="eyebrow" data-reveal>Gallery</p>
           <h2 id="gallery-title" data-reveal className="mx-auto mt-4 max-w-3xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
             Inside <em className="italic text-gold-dark">the salon</em>
