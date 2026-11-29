@@ -1,0 +1,66 @@
+// ─────────────────────────────────────────────────────────────
+//  Single place to edit the content of the site.
+// ─────────────────────────────────────────────────────────────
+
+// WhatsApp booking number: country code + number, digits only (no "+" or spaces).
+// Can also be set with VITE_WHATSAPP_NUMBER in a .env.local file.
+export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '919999999999'
+
+export const whatsappLink = (message) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+
+// Respects Vite's `base` setting if the site is deployed in a sub-folder.
+export const asset = (path) => `${import.meta.env.BASE_URL}${path}`.replace(/\/{2,}/g, '/')
+
+export const BRAND = {
+  name: 'Lumière Beauté',
+  short: 'LB',
+  // Placeholder contact details: replace with the real ones.
+  address: '14 Rosewood Lane, Your City',
+  email: 'hello@lumierebeaute.example',
+  hours: 'Mon–Sat 10:00–20:00 · Sun 11:00–18:00',
+}
+
+export const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'Services', href: '#services' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export const VIDEO = {
+  desktop: 'videos/salon-walkthrough.mp4',
+  mobile: 'videos/salon-walkthrough-mobile.mp4',
+  poster: 'images/poster.webp',
+  // Used when the video can't be used (low memory, data saver, load error).
+  stills: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `images/frames/frame-${i}.webp`),
+}
+
+export const SERVICES = [
+  { title: 'Hair Styling', img: 'svc-hair-styling', text: 'Cuts, colour and finishing, shaped around your face and how you like to wear your hair.' },
+  { title: 'Hair Treatments', img: 'svc-hair-treatments', text: 'Deep conditioning and scalp care to bring back strength and shine.' },
+  { title: 'Facial & Skincare', img: 'svc-facial', text: 'Facials chosen for your skin type, using products we trust.' },
+  { title: 'Bridal Makeup', img: 'svc-bridal', text: 'A trial first, then your wedding-day look. Natural, long-lasting and photo-ready.' },
+  { title: 'Manicure', img: 'svc-manicure', text: 'Careful nail shaping, cuticle care and a clean, even finish.' },
+  { title: 'Pedicure', img: 'svc-pedicure', text: 'A relaxing soak, exfoliation and polish in a comfortable chair.' },
+]
+
+// Swap these for real photos any time (put files in public/images and edit the names).
+export const GALLERY = [
+  { img: 'gal-reception', w: 1280, h: 720, caption: 'Reception' },
+  { img: 'gal-mirrors', w: 640, h: 720, caption: 'Mirror stations' },
+  { img: 'gal-chandelier', w: 640, h: 560, caption: 'Entrance hall' },
+  { img: 'gal-stations', w: 1280, h: 720, caption: 'Styling area' },
+  { img: 'gal-shelves', w: 640, h: 720, caption: 'Skincare shelves' },
+  { img: 'gal-vanity', w: 768, h: 660, caption: 'Makeup vanity' },
+  { img: 'gal-chair', w: 640, h: 720, caption: 'Styling chair' },
+  { img: 'gal-flowers', w: 640, h: 480, caption: 'Fresh flowers' },
+]
+
+// Placeholder reviews: replace with real ones from your clients.
+export const TESTIMONIALS = [
+  { name: 'Ananya R.', service: 'Bridal makeup', quote: 'I felt relaxed from the moment I walked in. My makeup lasted through every ceremony and still looked like me.' },
+  { name: 'Meera S.', service: 'Hair treatment', quote: 'The consultation was thorough and nobody rushed me. My hair feels healthier than it has in years.' },
+  { name: 'Priya K.', service: 'Facial & skincare', quote: 'A calm, beautiful space and a team that explains what they are doing. My skin looked great for a week.' },
+  { name: 'Divya N.', service: 'Manicure & pedicure', quote: 'Clean, quiet and well run. It has become my monthly routine.' },
+]

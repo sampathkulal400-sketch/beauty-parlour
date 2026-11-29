@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf7f0;
+  --color-cream: #f6efe4;
+  --color-blush: #f3dcd5;
+  --color-blush-deep: #e6bfb5;
+  --color-beige: #eadfcf;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e8d5a8;
+  --color-gold-dark: #8a6a2f;
+  --color-brown: #3a2a20;
+  --color-brown-soft: #6a5546;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-blush-deep);
+  color: var(--color-brown);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 3px;
+}
+
+/* Scroll-reveal start state. GSAP animates these in (see hooks/useReveal.js). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .scroll-cue-line { animation: none !important; }
+}
+
+@keyframes cue {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue-line { animation: cue 2.2s ease-in-out infinite; }
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.3em] text-gold-dark;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-brown transition duration-500 hover:bg-gold-light hover:shadow-[0_10px_30px_-10px_rgba(201,169,110,0.8)];
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brown px-7 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-ivory transition duration-500 hover:bg-brown-soft;
+  }
+  .field {
+    @apply w-full rounded-xl border border-brown/20 bg-ivory px-4 py-3.5 text-base text-brown placeholder:text-brown-soft/60 transition focus:border-gold-dark focus:outline-none focus:ring-2 focus:ring-gold/40;
+  }
+}

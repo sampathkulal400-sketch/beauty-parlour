@@ -1,0 +1,139 @@
+import { useEffect, useRef, useState } from 'react'
+import useReveal from '../hooks/useReveal'
+import { BRAND, SERVICES, whatsappLink } from '../config'
+
+const todayISO = () => {
+  const d = new Date()
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
+  return d.toISOString().slice(0, 10)
+}
+
+const prettyDate = (iso) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+
+export default function Booking() {
+  const ref = useRef(null)
+  const [form, setForm] = useState({ name: '', phone: '', service: '', date: '' })
+  const [errors, setErrors] = useState({})
+  useReveal(ref)
+
+  // A service card elsewhere on the page can pre-select its service here.
+  useEffect(() => {
+    const onPick = (e) => setForm((f) => ({ ...f, service: e.detail }))
+    window.addEventListener('lb:service', onPick)
+    return () => window.removeEventListener('lb:service', onPick)
+  }, [])
+
+  const set = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }))
+    if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }))
+  }
+
+  const onSubmit = (e) => {
+    e.preventDefault()
+    const digits = form.phone.replace(/\D/g, '')
+    const next = {}
+    if (form.name.trim().length < 2) next.name = 'Please enter your name.'
+    if (digits.length < 7 || digits.length > 15) next.phone = 'Please enter a valid phone number.'
+    if (!form.service) next.service = 'Please choose a service.'
+    if (!form.date) next.date = 'Please choose a preferred date.'
+    setErrors(next)
+
+    const firstBad = Object.keys(next)[0]
+    if (firstBad) {
+      e.target.elements[firstBad]?.focus()
+      return
+    }
+
+    const message =
+      `Hello ${BRAND.name}, I'd like to book an appointment.\n` +
+      `Name: ${form.name.trim()}\n` +
+      `Phone: ${form.phone.trim()}\n` +
+      `Service: ${form.service}\n` +
+      `Preferred date: ${prettyDate(form.date)}`
+    window.open(whatsappLink(message), '_blank', 'noopener,noreferrer')
+  }
+
+  const err = (k) => (errors[k] ? { 'aria-invalid': true, 'aria-describedby': `${k}-error` } : {})
+  const Err = ({ k }) =>
+    errors[k] ? (
+      <p id={`${k}-error`} className="mt-1.5 text-sm text-[#9b2c2c]">
+        {errors[k]}
+      </p>
+    ) : null
+
+  return (
+    <section id="contact" ref={ref} aria-labelledby="booking-title" className="bg-beige px-6 py-24 sm:px-10 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="eyebrow" data-reveal>Book an appointment</p>
+          <h2 id="booking-title" data-reveal className="mt-4 font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            Reserve <em className="italic text-gold-dark">your chair.</em>
+          </h2>
+          <p data-reveal className="mt-8 max-w-md text-lg text-brown-soft">
+            Fill in the form and send it on WhatsApp. We will reply to confirm your time.
+          </p>
+          <dl data-reveal className="mt-10 space-y-5 border-t border-brown/15 pt-8">
+            <div>
+              <dt className="eyebrow">Visit</dt>
+              <dd className="mt-1">{BRAND.address}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Hours</dt>
+              <dd className="mt-1">{BRAND.hours}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Email</dt>
+              <dd className="mt-1">
+                <a href={`mailto:${BRAND.email}`} className="underline decoration-gold underline-offset-4">{BRAND.email}</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form
+          data-reveal
+          onSubmit={onSubmit}
+          noValidate
+          className="self-start rounded-[2rem] bg-ivory p-7 shadow-[0_30px_80px_-40px_rgba(58,42,32,0.5)] sm:p-10 lg:col-span-7"
+        >
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="mb-2 block text-sm font-medium">Full name</label>
+              <input id="name" name="name" type="text" autoComplete="name" placeholder="Your name" value={form.name} onChange={set('name')} className="field" {...err('name')} />
+              <Err k="name" />
+            </div>
+            <div>
+              <label htmlFor="phone" className="mb-2 block text-sm font-medium">Phone number</label>
+              <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+00 00000 00000" value={form.phone} onChange={set('phone')} className="field" {...err('phone')} />
+              <Err k="phone" />
+            </div>
+            <div>
+              <label htmlFor="service" className="mb-2 block text-sm font-medium">Service</label>
+              <select id="service" name="service" value={form.service} onChange={set('service')} className="field" {...err('service')}>
+                <option value="">Choose a service</option>
+                {SERVICES.map((s) => (
+                  <option key={s.title} value={s.title}>{s.title}</option>
+                ))}
+              </select>
+              <Err k="service" />
+            </div>
+            <div>
+              <label htmlFor="date" className="mb-2 block text-sm font-medium">Preferred date</label>
+              <input id="date" name="date" type="date" min={todayISO()} value={form.date} onChange={set('date')} className="field" {...err('date')} />
+              <Err k="date" />
+            </div>
+          </div>
+
+          <button type="submit" className="btn-dark mt-9 w-full sm:w-auto">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+              <path d="M12.04 2A9.9 9.9 0 0 0 3.6 17.1L2 22l5-1.57A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.2 8.2 0 1 1 6.7 3.6Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.29Z" />
+            </svg>
+            Book on WhatsApp
+          </button>
+          <p className="mt-4 text-sm text-brown-soft">This opens WhatsApp with your details filled in. Nothing is stored on this site.</p>
+        </form>
+      </div>
+    </section>
+  )
+}
