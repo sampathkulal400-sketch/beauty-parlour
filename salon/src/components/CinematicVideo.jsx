@@ -19,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger)
  * Modes
  *  - "video"  : the scrubbed video (default)
  *  - "stills" : lightweight fallback, 8 frames from the video cross-fading with scroll.
- *               Used for low-memory devices, data saver / 2G, slow loads and video errors.
+ *               Used for lower-powered devices, slow connections, long loads and video errors.
  *  - "static" : poster image only, no pinning. Used for prefers-reduced-motion.
  */
 
@@ -39,9 +39,10 @@ const CAPTIONS = [
 function pickInitialMode() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'static'
   const c = navigator.connection
-  const lowMemory = navigator.deviceMemory && navigator.deviceMemory <= 2
-  const dataSaver = c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))
-  return lowMemory || dataSaver ? 'stills' : 'video'
+  const lowMemory = navigator.deviceMemory && navigator.deviceMemory <= 4
+  const lowPower = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4
+  const slowConnection = c && (c.saveData || /^(slow-)?[23]g$/.test(c.effectiveType || ''))
+  return lowMemory || lowPower || slowConnection ? 'stills' : 'video'
 }
 
 export default function CinematicVideo({ language }) {
@@ -83,12 +84,17 @@ export default function CinematicVideo({ language }) {
           const reader = res.body.getReader()
           const chunks = []
           let received = 0
+          let lastProgress = 0
           for (;;) {
             const { done, value } = await reader.read()
             if (done) break
             chunks.push(value)
             received += value.length
-            setLoadPct(received / total)
+            const progress = received / total
+            if (progress - lastProgress >= 0.08 || received >= total) {
+              lastProgress = progress
+              setLoadPct(progress)
+            }
           }
           blob = new Blob(chunks, { type: 'video/mp4' })
         } else {
@@ -104,7 +110,7 @@ export default function CinematicVideo({ language }) {
     // Very slow connection: don't make the visitor wait, use the lightweight version.
     const timer = setTimeout(() => {
       if (!readyRef.current) setMode('stills')
-    }, LOAD_TIMEOUT_MS)
+    }, isSmall ? 10000 : LOAD_TIMEOUT_MS)
 
     return () => {
       ctrl.abort()
@@ -123,6 +129,7 @@ export default function CinematicVideo({ language }) {
     let smooth = 0 // eased progress that the video follows
     let lastIdx = -1 // last frame index we asked the video for
     let raf = 0
+    const seekFps = isSmall ? FPS / 2 : FPS
 
     const paint = (p) => {
       // Intro text fades away as the camera starts moving.
@@ -164,11 +171,11 @@ export default function CinematicVideo({ language }) {
 
       const duration = durationRef.current
       if (duration && !video.seeking) {
-        const frames = Math.max(1, Math.round(duration * FPS))
+        const frames = Math.max(1, Math.round(duration * seekFps))
         const idx = Math.round(smooth * (frames - 1))
         if (idx !== lastIdx) {
           lastIdx = idx
-          video.currentTime = Math.min(duration - 0.001, idx / FPS + 0.001)
+          video.currentTime = Math.min(duration - 0.001, idx / seekFps + 0.001)
         }
       }
       if (duration && (smooth !== progress || video.seeking)) raf = requestAnimationFrame(tick)

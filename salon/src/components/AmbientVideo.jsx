@@ -5,13 +5,14 @@ import { asset } from '../config'
  * Short looping background clip used inside the page (not the scroll-scrubbed hero).
  *  - Doesn't download until it is close to the viewport.
  *  - Plays only while visible, pauses when scrolled away (saves battery / memory).
- *  - Stays a plain poster image for reduced-motion, Save-Data and low-memory visitors.
+ *  - Stays a plain poster image on mobile and for reduced-motion, Save-Data or low-memory visitors.
  */
 function canAnimate() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  if (window.matchMedia('(max-width: 768px)').matches) return false
   const c = navigator.connection
   if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return false
-  if (navigator.deviceMemory && navigator.deviceMemory <= 2) return false
+  if (navigator.deviceMemory && navigator.deviceMemory <= 4) return false
   return true
 }
 
